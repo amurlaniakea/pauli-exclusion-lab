@@ -25,5 +25,8 @@ Modelo didáctico: dos partículas sin interacción en un pozo 1D; configuracion
 Modèle pédagogique : deux particules sans interaction dans un puits 1D ; atomes neutres ; couches non à l’échelle.
 Teaching model: two non-interacting particles in a 1D well; neutral atoms; shell drawings are not to scale.
 
-## Autor · Auteur · Author
-Pedro Sordo Martínez ([amurlaniakea](https://github.com/amurlaniakea), amurlaniakea@gmail.com) · [MagoPredator SPAIN](https://dev.to/magopredator) · AGPL-3.0-or-later
+## 📧 Contacto
+
+- **Autor**: Pedro Sordo Martínez
+- **e-mail**: amurlaniakea@gmail.com
+- **Hugging Face**: [MagoPredator](https://huggingface.co/MagoPredator)
