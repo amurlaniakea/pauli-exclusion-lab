@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · Copyright (C) 2026 Pedro Sordo Martínez -->
+<html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pauli-exclusion-lab</title>
+<style>
+:root{--bg:#0b1026;--p:#141b3a;--ln:#2c376b;--tx:#eef0ff;--mu:#a3abd6;--up:#ffb547;--dn:#4fd1ff;--no:#ff5c8a;--ok:#6ee7a8}
+[data-theme=light]{--bg:#f3f5ff;--p:#fff;--ln:#c5ccec;--tx:#121738;--mu:#4b547f;--up:#a85d00;--dn:#006a99;--no:#c01850;--ok:#08734a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,sans-serif}
+header,main,footer{max-width:1060px;margin:auto;padding:16px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(30px,6vw,56px);margin:18px 0 8px}h2{font-size:27px;margin:0 0 6px}
+section{border-top:1px solid var(--ln);padding:26px 0}p{max-width:70ch}.mu{color:var(--mu)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+button,select,input{font:inherit;color:var(--tx);background:var(--p);border:1px solid var(--ln);border-radius:6px;padding:6px 12px}button{cursor:pointer}button.on{border-color:var(--up);box-shadow:inset 0 -3px var(--up)}a{color:var(--dn)}
+.sub{display:inline-block;margin:0 12px 12px 0;vertical-align:top}.sub b{display:block;font-family:Georgia,serif}.box{width:42px;height:50px;padding:0;margin-right:3px;font-size:23px}.u{color:var(--up)}.d{color:var(--dn)}
+#msg{padding:10px 14px;border-left:4px solid var(--ok);background:var(--p)}#msg.bad{border-color:var(--no)}
+.scroll{max-height:190px;overflow:auto}table{border-collapse:collapse;width:100%}td,th{padding:3px 8px;border-bottom:1px solid var(--ln);text-align:left}
+canvas{max-width:100%;border:1px solid var(--ln);border-radius:8px}.two{display:flex;flex-wrap:wrap;gap:20px}.two>div{flex:1 1 290px}math{font-size:1.15em}
+</style></head><body>
+<header><div class="row" style="justify-content:flex-end"><select id="lang" aria-label="Idioma / Langue / Language"><option value="0">Español</option><option value="1">Français</option><option value="2">English</option></select><button id="theme" data-t="theme"></button><a href="https://github.com/amurlaniakea/pauli-exclusion-lab">GitHub</a></div>
+<h1 data-t="title"></h1><p class="mu" data-t="lead"></p></header>
+<main>
+<section><h2 data-t="h1"></h2><p data-t="p1"></p>
+<div class="row"><button data-s="1" class="on u">↑ +½</button><button data-s="-1" class="d">↓ −½</button><button data-s="0" data-t="erase"></button><label>Z <input id="z" type="number" min="0" max="54" value="8" style="width:76px"></label><button id="load" data-t="load"></button><button id="clear" data-t="clear"></button></div>
+<div class="row"><button id="c1" data-t="c1"></button><button id="c2" data-t="c2"></button></div>
+<div id="msg" role="status"></div><div id="boxes" style="margin-top:14px"></div>
+<div class="scroll"><table><thead><tr><th>e⁻</th><th>n</th><th>l</th><th>mₗ</th><th>mₛ</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section><h2 data-t="h2"></h2><p data-t="p2"></p>
+<math display="block"><mi>Ψ</mi><mo>(</mo><msub><mi>ξ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>ξ</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><mo>−</mo><mi>Ψ</mi><mo>(</mo><msub><mi>ξ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>ξ</mi><mn>1</mn></msub><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>ξ</mi><mo>=</mo><mo>(</mo><mi>x</mi><mo>,</mo><msub><mi>m</mi><mi>s</mi></msub><mo>)</mo></math>
+<div class="two"><div><canvas id="map" width="300" height="300"></canvas></div><div>
+<div class="row"><button data-m="-1" class="on" data-t="anti"></button><button data-m="1" data-t="sym"></button><button data-m="0" data-t="dist"></button></div>
+<div class="row"><label>n₁ <select id="na"></select></label><label>n₂ <select id="nb"></select></label></div><p id="mapmsg"></p><p class="mu" data-t="axes"></p></div></div></section>
+<section><h2 data-t="h3"></h2><p data-t="p3"></p><div class="two"><div><h3 data-t="with"></h3><canvas id="a1" width="300" height="300"></canvas></div><div><h3 data-t="without"></h3><canvas id="a0" width="300" height="300"></canvas></div></div></section>
+<section><h2 data-t="h4"></h2><p data-t="q"></p><div class="row" id="quiz"><button>(2, 1, 0, +½)</button><button>(3, 2, −2, −½)</button><button>(2, 2, 0, +½)</button><button>(4, 0, 0, −½)</button></div><p id="qa" role="status"></p></section>
+<section><h2 data-t="h5"></h2><div class="two"><div><h3 data-t="t1"></h3><p data-t="a1"></p></div><div><h3 data-t="t2"></h3><p data-t="a2"></p></div><div><h3 data-t="t3"></h3><p data-t="a3"></p></div></div></section>
+<section><h2 data-t="h6"></h2><ul>
+<li>Pauli, W. (1925). Z. Physik 31, 765. <a href="https://doi.org/10.1007/BF02980631">10.1007/BF02980631</a></li>
+<li>Pauli, W. (1940). Phys. Rev. 58, 716. <a href="https://doi.org/10.1103/PhysRev.58.716">10.1103/PhysRev.58.716</a></li>
+<li>Dyson, F. J. &amp; Lenard, A. (1967). J. Math. Phys. 8, 423. <a href="https://doi.org/10.1063/1.1705209">10.1063/1.1705209</a></li>
+<li>Lieb, E. H. &amp; Thirring, W. E. (1975). Phys. Rev. Lett. 35, 687. <a href="https://doi.org/10.1103/PhysRevLett.35.687">10.1103/PhysRevLett.35.687</a></li></ul></section>
+</main>
+<footer class="mu">«Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»<br><a href="https://dev.to/magopredator"><b style="color:var(--ok)">MagoPredator</b> <b style="color:var(--no)">SPAIN</b></a> · Pedro Sordo Martínez · AGPL-3.0-or-later</footer>
+<script src="js/engine.js"></script><script src="js/app.js"></script></body></html>
