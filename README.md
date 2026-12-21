@@ -3,6 +3,8 @@
 
 **[Demo](https://amurlaniakea.github.io/pauli-exclusion-lab/)** · [Guía docente](docs/guia-docente.md)
 
+![Captura · Capture · Screenshot](docs/captura.png)
+
 ## Español
 Simulador educativo del principio de exclusión de Pauli para Bachillerato y primer ciclo universitario: constructor de orbitales (Z ≤ 54), mapa de |Ψ(x₁,x₂)|², experimento «sin Pauli» y retos. HTML, CSS y JavaScript sin dependencias.
 

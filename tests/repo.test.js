@@ -11,6 +11,7 @@ test('SPDX y autoría', () => {
   }
   assert.match(read('LICENSE'), /GNU AFFERO GENERAL PUBLIC LICENSE/);
 });
+test('la captura del README existe', () => assert.ok(fs.existsSync(__dirname + '/../docs/captura.png')));
 test('todas las claves en ES, FR y EN', () => {
   for (const [k, v] of Object.entries(T)) assert.ok(v.length === 3 && v.every(Boolean), k);
   for (const [, k] of html.matchAll(/data-t="(\w+)"/g)) assert.ok(T[k], k);

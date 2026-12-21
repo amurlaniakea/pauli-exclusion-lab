@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later · Copyright (C) 2026 Pedro Sordo Martínez -->
-<html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pauli-exclusion-lab</title>
+<html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2213%22 font-size=%2213%22>⚛️</text></svg>"><title>pauli-exclusion-lab</title>
 <style>
 :root{--bg:#0b1026;--p:#141b3a;--ln:#2c376b;--tx:#eef0ff;--mu:#a3abd6;--up:#ffb547;--dn:#4fd1ff;--no:#ff5c8a;--ok:#6ee7a8}
 [data-theme=light]{--bg:#f3f5ff;--p:#fff;--ln:#c5ccec;--tx:#121738;--mu:#4b547f;--up:#a85d00;--dn:#006a99;--no:#c01850;--ok:#08734a}
@@ -11,10 +11,10 @@ button,select,input{font:inherit;color:var(--tx);background:var(--p);border:1px 
 .sub{display:inline-block;margin:0 12px 12px 0;vertical-align:top}.sub b{display:block;font-family:Georgia,serif}.box{width:42px;height:50px;padding:0;margin-right:3px;font-size:23px}.u{color:var(--up)}.d{color:var(--dn)}
 #msg{padding:10px 14px;border-left:4px solid var(--ok);background:var(--p)}#msg.bad{border-color:var(--no)}
 .scroll{max-height:190px;overflow:auto}table{border-collapse:collapse;width:100%}td,th{padding:3px 8px;border-bottom:1px solid var(--ln);text-align:left}
-canvas{max-width:100%;border:1px solid var(--ln);border-radius:8px}.two{display:flex;flex-wrap:wrap;gap:20px}.two>div{flex:1 1 290px}math{font-size:1.15em}
+canvas{max-width:100%;border:1px solid var(--ln);border-radius:8px}.two{display:flex;flex-wrap:wrap;gap:20px}.two>div{flex:1 1 290px}math{font-size:1.15em}details{border-bottom:1px solid var(--ln);padding:8px 0}summary{cursor:pointer}
 </style></head><body>
 <header><div class="row" style="justify-content:flex-end"><select id="lang" aria-label="Idioma / Langue / Language"><option value="0">Español</option><option value="1">Français</option><option value="2">English</option></select><button id="theme" data-t="theme"></button><a href="https://github.com/amurlaniakea/pauli-exclusion-lab">GitHub</a></div>
-<h1 data-t="title"></h1><p class="mu" data-t="lead"></p></header>
+<h1 data-t="title"></h1><p class="mu" data-t="lead"></p><p><a href="#guia" data-t="gt"></a></p></header>
 <main>
 <section><h2 data-t="h1"></h2><p data-t="p1"></p>
 <div class="row"><button data-s="1" class="on u">↑ +½</button><button data-s="-1" class="d">↓ −½</button><button data-s="0" data-t="erase"></button><label>Z <input id="z" type="number" min="0" max="54" value="8" style="width:76px"></label><button id="load" data-t="load"></button><button id="clear" data-t="clear"></button></div>
@@ -29,6 +29,7 @@ canvas{max-width:100%;border:1px solid var(--ln);border-radius:8px}.two{display:
 <section><h2 data-t="h3"></h2><p data-t="p3"></p><div class="two"><div><h3 data-t="with"></h3><canvas id="a1" width="300" height="300"></canvas></div><div><h3 data-t="without"></h3><canvas id="a0" width="300" height="300"></canvas></div></div></section>
 <section><h2 data-t="h4"></h2><p data-t="q"></p><div class="row" id="quiz"><button>(2, 1, 0, +½)</button><button>(3, 2, −2, −½)</button><button>(2, 2, 0, +½)</button><button>(4, 0, 0, −½)</button></div><p id="qa" role="status"></p></section>
 <section><h2 data-t="h5"></h2><div class="two"><div><h3 data-t="t1"></h3><p data-t="a1"></p></div><div><h3 data-t="t2"></h3><p data-t="a2"></p></div><div><h3 data-t="t3"></h3><p data-t="a3"></p></div></div></section>
+<section id="guia"><h2 data-t="gt"></h2><div class="two"><div><h3 data-t="gs"></h3><details><summary data-t="s1"></summary><p data-t="r1"></p></details><details><summary data-t="s2"></summary><p data-t="r2"></p></details><details><summary data-t="s3"></summary><p data-t="r3"></p></details></div><div><h3 data-t="gp"></h3><details><summary data-t="s4"></summary><p data-t="r4"></p></details><details><summary data-t="s5"></summary><p data-t="r5"></p></details><details><summary data-t="s6"></summary><p data-t="r6"></p></details></div></div></section>
 <section><h2 data-t="h6"></h2><ul>
 <li>Pauli, W. (1925). Z. Physik 31, 765. <a href="https://doi.org/10.1007/BF02980631">10.1007/BF02980631</a></li>
 <li>Pauli, W. (1940). Phys. Rev. 58, 716. <a href="https://doi.org/10.1103/PhysRev.58.716">10.1103/PhysRev.58.716</a></li>
